@@ -19,7 +19,11 @@ export default function HomePage() {
           <li key={tutor.id}>
             <Link href={`/tutor/${tutor.id}`} className="group block">
               <Card className="hover:ring-foreground/20 flex-row items-center gap-4 px-4 transition-colors">
-                <TutorAvatar name={tutor.name} className="size-14" />
+                <TutorAvatar
+                  name={tutor.name}
+                  src={tutor.photoUrl}
+                  className="size-14"
+                />
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">

@@ -9,7 +9,7 @@ export default function Loading() {
       {/* プロフィールの仮表示 */}
       <Card className="mt-6 gap-5 p-6">
         <div className="flex items-center gap-4">
-          <Skeleton className="size-16 rounded-full" />
+          <Skeleton className="size-20 rounded-full" />
           <div className="flex-1 space-y-2">
             <Skeleton className="h-5 w-28" />
             <Skeleton className="h-5 w-40" />

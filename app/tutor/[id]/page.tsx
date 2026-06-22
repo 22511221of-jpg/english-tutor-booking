@@ -96,7 +96,11 @@ export default function TutorDetailPage() {
       {/* プロフィール */}
       <Card className="mt-6 gap-5 p-6">
         <div className="flex items-center gap-4">
-          <TutorAvatar name={tutor.name} className="size-16 text-lg" />
+          <TutorAvatar
+            name={tutor.name}
+            src={tutor.photoUrl}
+            className="size-20 text-lg"
+          />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h1 className="text-lg font-semibold tracking-tight">

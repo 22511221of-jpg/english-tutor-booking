@@ -6,7 +6,9 @@ export type Tutor = {
   residence: string; // 居住地
   timezone: string; // IANA タイムゾーン
   bio: string; // 自己紹介
-  color: string; // アバター背景色
+  // 仮のデモ用顔写真URL。本番では実際の講師写真に差し替える(ここ1か所を編集)。
+  // 読み込み失敗時は頭文字アイコンにフォールバックする。
+  photoUrl: string;
 };
 
 export const TUTORS: Tutor[] = [
@@ -18,7 +20,7 @@ export const TUTORS: Tutor[] = [
     residence: "福岡県",
     timezone: "Asia/Tokyo",
     bio: "カナダ出身、現在は福岡に住んでいます。旅行や音楽の話が大好きで、リラックスした雰囲気のレッスンを心がけています。初心者の方も大歓迎です！",
-    color: "#2563eb",
+    photoUrl: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
     id: "saha",
@@ -28,7 +30,7 @@ export const TUTORS: Tutor[] = [
     residence: "埼玉県",
     timezone: "Asia/Tokyo",
     bio: "ガーナ出身、埼玉在住です。ビジネス英語から日常会話まで幅広く対応します。明るく丁寧なレッスンが得意です。",
-    color: "#059669",
+    photoUrl: "https://randomuser.me/api/portraits/men/75.jpg",
   },
   {
     id: "fungi",
@@ -38,7 +40,7 @@ export const TUTORS: Tutor[] = [
     residence: "アメリカ",
     timezone: "America/New_York",
     bio: "ジンバブエ出身でアメリカ在住です。発音やリスニングの改善を一緒にがんばりましょう。文化の違いについて話すのも楽しいですよ。",
-    color: "#d97706",
+    photoUrl: "https://randomuser.me/api/portraits/men/12.jpg",
   },
   {
     id: "john",
@@ -48,7 +50,7 @@ export const TUTORS: Tutor[] = [
     residence: "千葉県",
     timezone: "Asia/Tokyo",
     bio: "アメリカ出身、千葉在住です。試験対策やスピーキングの練習が得意です。あなたのペースに合わせて進めます。",
-    color: "#dc2626",
+    photoUrl: "https://randomuser.me/api/portraits/men/45.jpg",
   },
   {
     id: "ben",
@@ -58,7 +60,7 @@ export const TUTORS: Tutor[] = [
     residence: "アメリカ",
     timezone: "America/New_York",
     bio: "アメリカ在住のBenです。フレンドリーな会話を通して自然な英語を身につけましょう。趣味はスポーツと料理です。",
-    color: "#7c3aed",
+    photoUrl: "https://randomuser.me/api/portraits/men/64.jpg",
   },
 ];
 
