@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import "./globals.css";
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
@@ -25,25 +26,31 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
-          <div className="mx-auto flex max-w-screen-sm items-center justify-between px-4 py-3">
-            <Link href="/" className="text-base font-bold text-slate-900">
+      <body className="bg-background text-foreground flex min-h-full flex-col">
+        <header className="border-border/80 bg-background/80 sticky top-0 z-10 border-b backdrop-blur">
+          <div className="mx-auto flex h-14 w-full max-w-screen-sm items-center justify-between px-4 sm:px-6">
+            <Link
+              href="/"
+              className="text-sm font-semibold tracking-tight"
+            >
               英会話 講師予約
             </Link>
-            <Link
-              href="/admin"
-              className="rounded-full border border-slate-300 px-3 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100"
+            <Button
+              render={<Link href="/admin" />}
+              variant="outline"
+              size="sm"
             >
               運営管理
-            </Link>
+            </Button>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-screen-sm flex-1 px-4 py-5">
+        <main className="mx-auto w-full max-w-screen-sm flex-1 px-4 py-8 sm:px-6">
           {children}
         </main>
-        <footer className="mx-auto w-full max-w-screen-sm px-4 py-6 text-center text-xs text-slate-400">
-          © 英会話 講師予約 — デモ版
+        <footer className="border-border/60 mx-auto w-full max-w-screen-sm border-t px-4 py-6 sm:px-6">
+          <p className="text-muted-foreground text-xs">
+            © 英会話 講師予約 — デモ版
+          </p>
         </footer>
       </body>
     </html>

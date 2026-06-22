@@ -1,6 +1,7 @@
 "use client";
 
 import type { DayInfo } from "@/lib/slots";
+import { cn } from "@/lib/utils";
 
 export function DaySelector({
   days,
@@ -12,7 +13,7 @@ export function DaySelector({
   onSelect: (date: string) => void;
 }) {
   return (
-    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+    <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
       {days.map((day) => {
         const isActive = day.date === selected;
         return (
@@ -20,20 +21,19 @@ export function DaySelector({
             key={day.date}
             type="button"
             onClick={() => onSelect(day.date)}
-            className={`flex w-14 shrink-0 flex-col items-center rounded-xl border py-2 text-center transition ${
+            aria-pressed={isActive}
+            className={cn(
+              "flex w-14 shrink-0 flex-col items-center gap-0.5 rounded-lg border py-2 text-center transition-colors",
               isActive
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-slate-200 bg-white text-slate-700"
-            }`}
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-foreground hover:bg-muted",
+            )}
           >
             <span
-              className={`text-xs ${
-                isActive
-                  ? "text-blue-100"
-                  : day.isWeekend
-                    ? "text-rose-500"
-                    : "text-slate-400"
-              }`}
+              className={cn(
+                "text-xs",
+                isActive ? "text-primary-foreground/80" : "text-muted-foreground",
+              )}
             >
               {day.weekday}
             </span>

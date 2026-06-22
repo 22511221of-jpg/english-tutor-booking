@@ -1,26 +1,19 @@
-// 顔写真のプレースホルダー。名前の頭文字を色付きの丸で表示する。
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
 
-export function Avatar({
+// 講師の顔写真プレースホルダー。統一感を出すため、配色はニュートラル1種に揃える。
+export function TutorAvatar({
   name,
-  color,
-  size = 56,
+  className,
 }: {
   name: string;
-  color: string;
-  size?: number;
+  className?: string;
 }) {
   return (
-    <div
-      className="flex shrink-0 items-center justify-center rounded-full font-semibold text-white"
-      style={{
-        width: size,
-        height: size,
-        backgroundColor: color,
-        fontSize: size * 0.4,
-      }}
-      aria-hidden
-    >
-      {name.charAt(0).toUpperCase()}
-    </div>
+    <Avatar className={cn("size-12", className)}>
+      <AvatarFallback className="bg-secondary text-secondary-foreground font-medium">
+        {name.charAt(0).toUpperCase()}
+      </AvatarFallback>
+    </Avatar>
   );
 }

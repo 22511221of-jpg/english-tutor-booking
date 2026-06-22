@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { DaySelector } from "@/components/DaySelector";
+import { Card } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import { TUTORS } from "@/lib/tutors";
 import {
   getDays,
@@ -10,6 +18,7 @@ import {
   slotKey,
   tutorLocalTimeLabel,
 } from "@/lib/slots";
+import { DaySelector } from "@/components/DaySelector";
 import { loadForTutor, saveForTutor } from "@/lib/availability";
 
 export default function AdminPage() {
@@ -23,7 +32,6 @@ export default function AdminPage() {
 
   const tutor = TUTORS.find((t) => t.id === tutorId)!;
 
-  // 講師を切り替えたら、その講師の保存済みデータを読み込む
   useEffect(() => {
     setSlots(loadForTutor(tutorId));
     setSavedAt(null);
@@ -41,83 +49,93 @@ export default function AdminPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-bold text-slate-900 animate-fade-in-up">
-        運営管理 — 空き時間入力
-      </h1>
-      <p className="mt-1 text-sm text-slate-500">
-        講師を選び、空いている枠をタップしてON/OFF。変更は自動保存され、生徒側の画面に反映されます。
-      </p>
-
-      {/* 講師選択 */}
-      <label className="mt-5 block text-sm font-medium text-slate-700">
-        講師
-        <select
-          value={tutorId}
-          onChange={(e) => setTutorId(e.target.value)}
-          className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base"
-        >
-          {TUTORS.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name}（{t.country}出身 / {t.residence}在住）
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <p className="mt-3 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-500">
-        {tutor.name}さんの現地タイムゾーン: <b>{tutor.timezone}</b>
-        <br />
-        現地が深夜〜早朝(22:00〜翌8:00)になる枠は、入力できません（自動で予約不可）。
-      </p>
-
-      {/* 日付選択 */}
-      <div className="mt-5">
-        <DaySelector days={days} selected={selectedDay} onSelect={setSelectedDay} />
+      <div className="mb-8">
+        <h1 className="text-2xl font-semibold tracking-tight">運営管理</h1>
+        <p className="text-muted-foreground mt-2 text-sm">
+          講師の空き時間を入力します。変更は自動保存され、生徒側の画面に反映されます。
+        </p>
       </div>
 
-      {savedAt && (
-        <p className="mt-3 text-right text-xs text-green-600">保存しました ✓ {savedAt}</p>
-      )}
+      {/* 設定 */}
+      <Card className="gap-5 p-6">
+        <div className="space-y-2">
+          <label className="text-sm font-medium">講師</label>
+          <Select value={tutorId} onValueChange={(v) => setTutorId(v as string)}>
+            <SelectTrigger className="w-full">
+              <SelectValue>
+                {() => {
+                  const t = TUTORS.find((x) => x.id === tutorId)!;
+                  return `${t.name}（${t.country}出身 / ${t.residence}在住）`;
+                }}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {TUTORS.map((t) => (
+                <SelectItem key={t.id} value={t.id}>
+                  {t.name}（{t.country}出身 / {t.residence}在住）
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-      {/* 時間枠トグル */}
-      <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
-        {times.map((time) => {
-          const key = slotKey(selectedDay, time);
-          const isNight = isNightForTutor(selectedDay, time, tutor.timezone);
-          const isOn = slots.has(key);
-          const localLabel = tutorLocalTimeLabel(selectedDay, time, tutor.timezone);
+        <div className="bg-muted text-muted-foreground rounded-lg p-4 text-xs leading-relaxed">
+          <span className="text-foreground font-medium">{tutor.name}</span>
+          さんの現地タイムゾーン:{" "}
+          <span className="text-foreground font-medium">{tutor.timezone}</span>
+          <br />
+          現地が深夜〜早朝（22:00〜翌8:00）になる枠は入力できません（自動で予約不可）。
+        </div>
+      </Card>
 
-          if (isNight) {
+      {/* 日付 */}
+      <div className="mt-8">
+        <div className="mb-4 flex items-end justify-between gap-2">
+          <h2 className="text-lg font-semibold tracking-tight">空き時間</h2>
+          <span className="text-muted-foreground h-4 text-xs">
+            {savedAt ? `保存しました ${savedAt}` : ""}
+          </span>
+        </div>
+
+        <DaySelector days={days} selected={selectedDay} onSelect={setSelectedDay} />
+
+        {/* 時間枠トグル */}
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4">
+          {times.map((time) => {
+            const key = slotKey(selectedDay, time);
+            const isNight = isNightForTutor(selectedDay, time, tutor.timezone);
+            const isOn = slots.has(key);
+            const local = tutorLocalTimeLabel(selectedDay, time, tutor.timezone);
+
             return (
-              <div
+              <button
                 key={key}
-                className="flex cursor-not-allowed flex-col items-center rounded-lg border border-slate-200 bg-slate-100 py-1.5 text-slate-300"
-                title={`現地 ${localLabel} は深夜帯`}
+                type="button"
+                disabled={isNight}
+                onClick={() => toggle(time)}
+                title={isNight ? `現地 ${local} は深夜帯` : undefined}
+                className={cn(
+                  "flex h-12 flex-col items-center justify-center gap-0.5 rounded-lg border text-sm transition-colors",
+                  isNight
+                    ? "border-transparent bg-muted text-muted-foreground/40 cursor-not-allowed"
+                    : isOn
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-card text-foreground hover:bg-muted",
+                )}
               >
-                <span className="text-sm">{time}</span>
-                <span className="text-[10px]">現地{localLabel}</span>
-              </div>
+                <span className="font-medium">{time}</span>
+                <span
+                  className={cn(
+                    "text-[10px]",
+                    isOn ? "text-primary-foreground/70" : "text-muted-foreground",
+                  )}
+                >
+                  現地{local}
+                </span>
+              </button>
             );
-          }
-
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => toggle(time)}
-              className={`flex flex-col items-center rounded-lg border py-1.5 transition active:scale-95 ${
-                isOn
-                  ? "border-blue-600 bg-blue-600 text-white"
-                  : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"
-              }`}
-            >
-              <span className="text-sm font-medium">{time}</span>
-              <span className={`text-[10px] ${isOn ? "text-blue-100" : "text-slate-400"}`}>
-                現地{localLabel}
-              </span>
-            </button>
-          );
-        })}
+          })}
+        </div>
       </div>
     </div>
   );
