@@ -41,7 +41,9 @@ export default function AdminPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-bold text-slate-900">運営管理 — 空き時間入力</h1>
+      <h1 className="text-xl font-bold text-slate-900 animate-fade-in-up">
+        運営管理 — 空き時間入力
+      </h1>
       <p className="mt-1 text-sm text-slate-500">
         講師を選び、空いている枠をタップしてON/OFF。変更は自動保存され、生徒側の画面に反映されます。
       </p>
