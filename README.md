@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 英会話 講師予約アプリ
 
-## Getting Started
+オンライン英会話の講師予約アプリ（デモ版）。Next.js（App Router）+ TypeScript + Tailwind CSS。スマホ表示優先。
 
-First, run the development server:
+## 画面
 
+### 生徒向け
+- **講師一覧（`/`）**: 顔写真（プレースホルダー）・名前・出身国・居住地のカード。タップで詳細へ。
+- **講師詳細（`/tutor/[id]`）**: プロフィールと予約可能な時間枠。枠をタップで「予約しました」と表示（保存はまだしません）。
+
+### 運営向け
+- **管理画面（`/admin`）**: 講師を選び、日付ごとに空き時間枠をタップしてON/OFF。変更は自動保存され、生徒側の詳細ページに反映されます。
+
+## 予約可能時間のロジック
+- 時間枠はすべて **日本時間（JST）** で表示。
+- 講師の**現地時間が深夜〜早朝（22:00〜翌8:00）**になる枠は予約不可（グレーアウト）。
+  - 例: アメリカ在住の講師は、日本時間 18:30 が現地 5:30 になるため予約不可。
+- 運営が空き時間を入れていない枠も予約不可（グレーアウト）。
+
+## データの持ち方
+- 空き時間データはブラウザの **localStorage** に保存（外部DB・Googleカレンダー連携なし）。
+- ログイン機能は未実装（後から追加する前提）。
+- 講師データはコードに直書き（`lib/tutors.ts`）。
+
+## 主なファイル
+- `lib/tutors.ts` — 講師の仮データ
+- `lib/slots.ts` — 日付/時間枠の生成、JST→講師現地時刻の変換、深夜判定
+- `lib/availability.ts` — localStorage での空き時間の読み書き
+- `app/page.tsx` / `app/tutor/[id]/page.tsx` / `app/admin/page.tsx`
+
+## 開発
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## デプロイ
+Vercel にそのままデプロイ可能（追加設定不要）。
