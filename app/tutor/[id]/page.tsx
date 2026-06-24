@@ -144,7 +144,7 @@ export default function TutorDetailPage() {
               この日に予約できる枠はありません。別の日を選んでみてください。
             </p>
           ) : (
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-5">
               {daySlots.map(({ time, key, bookable }) => (
                 <button
                   key={key}
@@ -152,9 +152,9 @@ export default function TutorDetailPage() {
                   disabled={!bookable}
                   onClick={() => handleBook(time)}
                   className={cn(
-                    "h-11 rounded-lg border text-sm transition-colors",
+                    "h-9 rounded-md border text-xs font-medium tabular-nums transition-colors",
                     bookable
-                      ? "border-primary/40 bg-primary/5 text-primary font-medium hover:bg-primary/10"
+                      ? "border-primary/70 bg-primary/10 text-primary font-semibold hover:bg-primary hover:text-primary-foreground"
                       : "border-transparent bg-muted text-muted-foreground/40 cursor-not-allowed",
                   )}
                 >
